@@ -34,7 +34,17 @@ const lru: Cache = {
   },
 };
 
-const ApiURL = process.env.NEXT_PUBLIC_API_URL + "api/v2/hianime";
+const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL;
+
+if (!apiBaseUrl) {
+  console.warn(
+    "NEXT_PUBLIC_API_URL is not configured. API-backed sections will render empty data."
+  );
+}
+
+const ApiURL = apiBaseUrl
+  ? new URL("api/v2/hianime", apiBaseUrl).toString().replace(/\/$/, "")
+  : "";
 
 export const getAnimeHomePage = async () => {
   return cachified({
